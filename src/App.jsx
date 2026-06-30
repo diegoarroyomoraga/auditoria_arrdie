@@ -1,121 +1,80 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
+import Activos from './components/Activos'
+import Comandos from './components/Comandos'
+import Controles from './components/Controles'
+import Matriz from './components/Matriz'
+import Prompts from './components/Prompts'
+import Recuperacion from './components/Recuperacion'
+import Resumen from './components/Resumen'
+import Sqli from './components/Sqli'
+import Xss from './components/Xss'
+
+const sections = [
+  { id: 'resumen', label: 'Resumen' },
+  { id: 'sqli', label: 'SQL Injection' },
+  { id: 'xss', label: 'XSS' },
+  { id: 'comandos', label: 'Command Injection' },
+  { id: 'activos', label: 'Activos' },
+  { id: 'matriz', label: 'Matriz de Riesgos' },
+  { id: 'controles', label: 'Controles' },
+  { id: 'recuperacion', label: 'Recuperación' },
+  { id: 'prompts', label: 'Prompts' },
+]
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedSection, setSelectedSection] = useState('resumen')
+
+  const renderSection = () => {
+    switch (selectedSection) {
+      case 'sqli':
+        return <Sqli />
+      case 'xss':
+        return <Xss />
+      case 'comandos':
+        return <Comandos />
+      case 'activos':
+        return <Activos />
+      case 'matriz':
+        return <Matriz />
+      case 'controles':
+        return <Controles />
+      case 'recuperacion':
+        return <Recuperacion />
+      case 'prompts':
+        return <Prompts />
+      default:
+        return <Resumen />
+    }
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
+    <div className="report-shell">
+      <header className="report-header">
+        <p className="report-label">Informe técnico de auditoría de seguridad informática</p>
+        <h1>Informe técnico de auditoría</h1>
+        <p className="report-intro">
+          Evaluación de riesgos y hallazgos basados en los archivos Markdown del informe técnico.
+        </p>
+        <nav className="report-nav" aria-label="Navegación del informe">
           <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
+            {sections.map((section) => (
+              <li key={section.id}>
+                <button
+                  type="button"
+                  className={section.id === selectedSection ? 'nav-link active' : 'nav-link'}
+                  onClick={() => setSelectedSection(section.id)}
+                >
+                  {section.label}
+                </button>
+              </li>
+            ))}
           </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        </nav>
+      </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <main className="report-main">{renderSection()}</main>
+    </div>
   )
 }
 
